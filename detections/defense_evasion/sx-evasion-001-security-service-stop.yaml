@@ -1,0 +1,39 @@
+id: SX-EVASION-001
+title: Security Service Stopped
+status: stable
+severity: critical
+author: SentinelX
+description: Detects attempts to stop security services like Windows Defender, antivirus, or firewall
+logsource:
+  category: process_creation
+detection:
+  selection:
+    event_type: PROCESS_CREATION
+    process_command_line|contains:
+      - net
+      - stop
+      - windefend
+  condition: selection
+mitre:
+  tactic: TA0005
+  technique: T1562.001
+tags:
+  - defense-evasion
+  - service-stop
+  - antivirus
+risk_score: 90
+false_positives:
+  - System maintenance
+  - Security testing
+tests:
+  - name: Stop Defender
+    event:
+      event_type: PROCESS_CREATION
+      process_command_line: net stop windefend
+      hostname: SRV-EVASION
+    expected: MATCH
+  - name: Start service
+    event:
+      event_type: PROCESS_CREATION
+      process_command_line: net start windefend
+    expected: NO_MATCH

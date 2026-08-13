@@ -1,0 +1,35 @@
+id: SX-EXEC-004
+title: Suspicious Scripting Interpreter
+status: stable
+severity: medium
+author: SentinelX
+description: Detects execution of suspicious scripting interpreters like wscript, cscript, mshta
+logsource:
+  category: process_creation
+detection:
+  selection:
+    event_type: PROCESS_CREATION
+    process_name|endswith: wscript.exe
+  condition: selection
+mitre:
+  tactic: TA0002
+  technique: T1059
+tags:
+  - script
+  - execution
+risk_score: 50
+false_positives:
+  - System administration scripts
+  - Legacy application support
+tests:
+  - name: WScript execution
+    event:
+      event_type: PROCESS_CREATION
+      process_name: wscript.exe
+      hostname: SRV-EXEC
+    expected: MATCH
+  - name: Normal PowerShell
+    event:
+      event_type: PROCESS_CREATION
+      process_name: powershell.exe
+    expected: NO_MATCH

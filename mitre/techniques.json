@@ -1,0 +1,149 @@
+{
+  "techniques": [
+    {
+      "id": "T1110",
+      "name": "Brute Force",
+      "tactic_id": "TA0006",
+      "description": "Adversaries may use brute-force techniques to gain access to accounts when passwords are unknown or when password hashes are obtained.",
+      "sub_techniques": []
+    },
+    {
+      "id": "T1078",
+      "name": "Valid Accounts",
+      "tactic_id": "TA0006",
+      "description": "Adversaries may obtain and abuse credentials of existing accounts as a means of gaining Initial Access, Persistence, Privilege Escalation, or Defense Evasion.",
+      "sub_techniques": []
+    },
+    {
+      "id": "T1003",
+      "name": "OS Credential Dumping",
+      "tactic_id": "TA0006",
+      "description": "Adversaries may attempt to dump credentials to obtain account login and credential material, normally in the form of a hash or a clear-text password.",
+      "sub_techniques": [
+        {
+          "id": "T1003.001",
+          "name": "LSASS Memory",
+          "description": "Adversaries may attempt to access credential material stored in the process memory of the Local Security Authority Subsystem Service (LSASS)."
+        }
+      ]
+    },
+    {
+      "id": "T1059",
+      "name": "Command and Scripting Interpreter",
+      "tactic_id": "TA0002",
+      "description": "Adversaries may abuse command and script interpreters to execute commands, scripts, or binaries.",
+      "sub_techniques": [
+        {
+          "id": "T1059.001",
+          "name": "PowerShell",
+          "description": "Adversaries may abuse PowerShell commands and scripts for execution, as PowerShell is a powerful interactive command-line interface and scripting language."
+        }
+      ]
+    },
+    {
+      "id": "T1053",
+      "name": "Scheduled Task/Job",
+      "tactic_id": "TA0003",
+      "description": "Adversaries may abuse task scheduling functionality to facilitate initial or recurring execution of malicious code.",
+      "sub_techniques": [
+        {
+          "id": "T1053.005",
+          "name": "Scheduled Task",
+          "description": "Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code."
+        }
+      ]
+    },
+    {
+      "id": "T1021",
+      "name": "Remote Services",
+      "tactic_id": "TA0008",
+      "description": "Adversaries may use valid accounts to log into remote services such as RDP, SSH, or WinRM to move laterally.",
+      "sub_techniques": [
+        {
+          "id": "T1021.006",
+          "name": "Windows Remote Management",
+          "description": "Adversaries may use Windows Remote Management (WinRM) to move laterally by executing commands on remote systems."
+        }
+      ]
+    },
+    {
+      "id": "T1543",
+      "name": "Create or Modify System Process",
+      "tactic_id": "TA0003",
+      "description": "Adversaries may create or modify system-level processes to repeatedly execute malicious payloads as part of persistence.",
+      "sub_techniques": [
+        {
+          "id": "T1543.003",
+          "name": "Windows Service",
+          "description": "Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence."
+        }
+      ]
+    },
+    {
+      "id": "T1547",
+      "name": "Boot or Logon Autostart Execution",
+      "tactic_id": "TA0003",
+      "description": "Adversaries may configure system settings to automatically execute a program during system boot or logon to maintain persistence.",
+      "sub_techniques": [
+        {
+          "id": "T1547.001",
+          "name": "Registry Run Keys / Startup Folder",
+          "description": "Adversaries may achieve persistence by adding a program to a startup folder or referencing it with a Registry run key."
+        }
+      ]
+    },
+    {
+      "id": "T1562",
+      "name": "Impair Defenses",
+      "tactic_id": "TA0005",
+      "description": "Adversaries may maliciously modify components of a victim environment in order to hinder or disable defensive mechanisms.",
+      "sub_techniques": [
+        {
+          "id": "T1562.001",
+          "name": "Disable or Modify Tools",
+          "description": "Adversaries may modify and/or disable security tools to avoid possible detection of their malware and tools."
+        }
+      ]
+    },
+    {
+      "id": "T1070",
+      "name": "Indicator Removal on Host",
+      "tactic_id": "TA0005",
+      "description": "Adversaries may delete or alter generated artifacts on a host system to remove evidence of their activity.",
+      "sub_techniques": [
+        {
+          "id": "T1070.001",
+          "name": "Clear Windows Event Logs",
+          "description": "Adversaries may clear Windows Event Logs to hide the activity of an intrusion."
+        }
+      ]
+    },
+    {
+      "id": "T1204",
+      "name": "User Execution",
+      "tactic_id": "TA0002",
+      "description": "An adversary may rely upon specific actions by a user in order to gain execution.",
+      "sub_techniques": [
+        {
+          "id": "T1204.002",
+          "name": "Malicious File",
+          "description": "An adversary may rely upon a user opening a malicious file to gain execution."
+        }
+      ]
+    },
+    {
+      "id": "T1571",
+      "name": "Non-Standard Port",
+      "tactic_id": "TA0011",
+      "description": "Adversaries may use a port other than the commonly used ports to avoid detection by network security tools.",
+      "sub_techniques": []
+    },
+    {
+      "id": "T1568",
+      "name": "Dynamic Resolution",
+      "tactic_id": "TA0011",
+      "description": "Adversaries may dynamically resolve infrastructure to vary the identity of their command and control servers.",
+      "sub_techniques": []
+    }
+  ]
+}

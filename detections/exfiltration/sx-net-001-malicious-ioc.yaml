@@ -1,0 +1,39 @@
+id: SX-NET-001
+title: Malicious IOC Connection
+status: stable
+severity: critical
+author: SentinelX
+description: Detects network connections to known malicious indicators of compromise
+logsource:
+  category: network
+detection:
+  selection:
+    event_type: NETWORK_CONNECTION
+    action: block
+    status: denied
+  condition: selection
+mitre:
+  tactic: TA0011
+  technique: T1571
+tags:
+  - command-and-control
+  - network
+  - ioc
+risk_score: 90
+false_positives:
+  - False positive in threat intelligence
+tests:
+  - name: Blocked connection
+    event:
+      event_type: NETWORK_CONNECTION
+      action: block
+      status: denied
+      destination_ip: 185.130.5.10
+      destination_port: 443
+    expected: MATCH
+  - name: Allowed connection
+    event:
+      event_type: NETWORK_CONNECTION
+      action: allow
+      status: success
+    expected: NO_MATCH

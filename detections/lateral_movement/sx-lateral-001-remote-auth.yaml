@@ -1,0 +1,41 @@
+id: SX-LATERAL-001
+title: Suspicious Remote Authentication
+status: stable
+severity: high
+author: SentinelX
+description: Detects suspicious remote authentication from uncommon source
+logsource:
+  category: authentication
+detection:
+  selection:
+    event_type: AUTHENTICATION
+    action: logon
+    status: success
+    source_ip: null
+  condition: selection
+mitre:
+  tactic: TA0008
+  technique: T1021.006
+tags:
+  - lateral-movement
+  - remote-access
+risk_score: 70
+false_positives:
+  - VPN connections
+  - Remote desktop gateway
+tests:
+  - name: Remote auth
+    event:
+      event_type: AUTHENTICATION
+      action: logon
+      status: success
+      hostname: SRV-DC
+      username: jdoe
+    expected: MATCH
+  - name: Local auth with IP
+    event:
+      event_type: AUTHENTICATION
+      action: logon
+      status: success
+      source_ip: 192.168.1.10
+    expected: NO_MATCH

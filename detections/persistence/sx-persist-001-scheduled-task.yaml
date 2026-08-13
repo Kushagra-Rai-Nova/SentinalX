@@ -1,0 +1,37 @@
+id: SX-PERSIST-001
+title: Scheduled Task Creation
+status: stable
+severity: high
+author: SentinelX
+description: Detects creation of scheduled tasks, a common persistence mechanism
+logsource:
+  category: process_creation
+detection:
+  selection:
+    event_type: PROCESS_CREATION
+    process_command_line|contains:
+      - schtasks
+      - /create
+  condition: selection
+mitre:
+  tactic: TA0003
+  technique: T1053.005
+tags:
+  - persistence
+  - scheduled-task
+risk_score: 70
+false_positives:
+  - Scheduled maintenance tasks
+  - Software installers
+tests:
+  - name: Schtasks creation
+    event:
+      event_type: PROCESS_CREATION
+      process_command_line: schtasks /create /tn "MaliciousTask" /tr "calc.exe" /sc daily
+      hostname: SRV-PERSIST
+    expected: MATCH
+  - name: Schtasks query
+    event:
+      event_type: PROCESS_CREATION
+      process_command_line: schtasks /query /fo LIST
+    expected: NO_MATCH

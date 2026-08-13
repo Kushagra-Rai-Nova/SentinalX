@@ -1,0 +1,37 @@
+id: SX-PERSIST-002
+title: New Service Installation
+status: stable
+severity: high
+author: SentinelX
+description: Detects creation of new Windows services, which can be used for persistence
+logsource:
+  category: process_creation
+detection:
+  selection:
+    event_type: PROCESS_CREATION
+    process_command_line|contains:
+      - sc
+      - create
+  condition: selection
+mitre:
+  tactic: TA0003
+  technique: T1543.003
+tags:
+  - persistence
+  - service
+risk_score: 70
+false_positives:
+  - Legitimate software installation
+  - System administrator actions
+tests:
+  - name: Service creation
+    event:
+      event_type: PROCESS_CREATION
+      process_command_line: sc create MaliciousSvc binPath= C:\malware.exe
+      hostname: SRV-PERSIST
+    expected: MATCH
+  - name: Service query
+    event:
+      event_type: PROCESS_CREATION
+      process_command_line: sc query
+    expected: NO_MATCH

@@ -1,0 +1,38 @@
+id: SX-EXEC-003
+title: Office Application Spawning Shell
+status: stable
+severity: critical
+author: SentinelX
+description: Detects Office applications (Word, Excel, PowerPoint) spawning a command shell, indicative of macro-based attacks
+logsource:
+  category: process_creation
+detection:
+  selection:
+    event_type: PROCESS_CREATION
+    parent_process|contains: EXCEL
+    process_name|contains: cmd
+  condition: selection
+mitre:
+  tactic: TA0002
+  technique: T1204.002
+tags:
+  - office
+  - macro
+  - phishing
+risk_score: 95
+false_positives:
+  - IT administration macros
+tests:
+  - name: Excel spawning cmd
+    event:
+      event_type: PROCESS_CREATION
+      parent_process: EXCEL.EXE
+      process_name: C:\Windows\System32\cmd.exe
+      hostname: SRV-EXEC
+    expected: MATCH
+  - name: Notepad spawning cmd
+    event:
+      event_type: PROCESS_CREATION
+      parent_process: notepad.exe
+      process_name: cmd.exe
+    expected: NO_MATCH

@@ -1,0 +1,37 @@
+id: SX-EXEC-001
+title: Encoded PowerShell Command
+status: stable
+severity: high
+author: SentinelX
+description: Detects PowerShell execution with -EncodedCommand flag, commonly used for obfuscation
+logsource:
+  category: process_creation
+detection:
+  selection:
+    event_type: PROCESS_CREATION
+    process_command_line|contains: -EncodedCommand
+  condition: selection
+mitre:
+  tactic: TA0002
+  technique: T1059.001
+tags:
+  - powershell
+  - obfuscation
+  - execution
+risk_score: 75
+false_positives:
+  - Administrative scripts
+  - Software deployment
+tests:
+  - name: Encoded PowerShell
+    event:
+      event_type: PROCESS_CREATION
+      process_command_line: powershell -EncodedCommand SQBFAFgAWwBPAHUA
+      hostname: SRV-EXEC
+    expected: MATCH
+  - name: Normal PowerShell
+    event:
+      event_type: PROCESS_CREATION
+      process_command_line: powershell Get-Process
+      hostname: SRV-EXEC
+    expected: NO_MATCH

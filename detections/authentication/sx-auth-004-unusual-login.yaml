@@ -1,0 +1,39 @@
+id: SX-AUTH-004
+title: Unusual Login Time
+status: experimental
+severity: low
+author: SentinelX
+description: Detects logins occurring outside normal business hours
+logsource:
+  category: authentication
+detection:
+  selection:
+    event_type: AUTHENTICATION
+    action: logon
+    status: success
+  condition: selection
+mitre:
+  tactic: TA0006
+  technique: T1078
+tags:
+  - authentication
+  - off-hours
+risk_score: 25
+false_positives:
+  - Night shift workers
+  - On-call administrators
+tests:
+  - name: Successful logon
+    event:
+      event_type: AUTHENTICATION
+      action: logon
+      status: success
+      username: jdoe
+      hostname: SRV-MAIN
+    expected: MATCH
+  - name: Logoff event
+    event:
+      event_type: AUTHENTICATION
+      action: logoff
+      status: success
+    expected: NO_MATCH

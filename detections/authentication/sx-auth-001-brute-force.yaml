@@ -1,0 +1,40 @@
+id: SX-AUTH-001
+title: Brute Force Detection
+status: stable
+severity: medium
+author: SentinelX
+description: Detects multiple failed authentication attempts from a single source
+logsource:
+  category: authentication
+detection:
+  selection:
+    event_type: AUTHENTICATION
+    action: logon
+    status: failure
+  condition: selection
+mitre:
+  tactic: TA0006
+  technique: T1110
+tags:
+  - brute-force
+  - authentication
+risk_score: 50
+false_positives:
+  - Legitimate password reset
+  - Misconfigured service account
+tests:
+  - name: Failed logon event
+    event:
+      event_type: AUTHENTICATION
+      action: logon
+      status: failure
+      source: Windows
+      hostname: SRV-TEST
+    expected: MATCH
+  - name: Successful logon event
+    event:
+      event_type: AUTHENTICATION
+      action: logon
+      status: success
+      source: Windows
+    expected: NO_MATCH

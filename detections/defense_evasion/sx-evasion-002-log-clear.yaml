@@ -1,0 +1,35 @@
+id: SX-EVASION-002
+title: Log Clearing Detected
+status: stable
+severity: high
+author: SentinelX
+description: Detects clearing of security logs, a common cleanup step after compromise
+logsource:
+  category: process_creation
+detection:
+  selection:
+    event_type: LOG_CLEAR
+    action: log_clear
+  condition: selection
+mitre:
+  tactic: TA0005
+  technique: T1070.001
+tags:
+  - defense-evasion
+  - log-clearing
+risk_score: 85
+false_positives:
+  - Log rotation configuration
+  - System administrator actions
+tests:
+  - name: Log clear event
+    event:
+      event_type: LOG_CLEAR
+      action: log_clear
+      hostname: SRV-EVASION
+    expected: MATCH
+  - name: Regular auth event
+    event:
+      event_type: AUTHENTICATION
+      action: logon
+    expected: NO_MATCH

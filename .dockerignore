@@ -1,0 +1,13 @@
+.git
+__pycache__
+*.pyc
+.env
+.env.local
+node_modules
+.venv
+venv
+.vscode
+.idea
+*.log
+.DS_Store
+docker-data

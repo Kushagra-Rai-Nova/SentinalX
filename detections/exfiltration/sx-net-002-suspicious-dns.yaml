@@ -1,0 +1,36 @@
+id: SX-NET-002
+title: Suspicious DNS Query
+status: stable
+severity: medium
+author: SentinelX
+description: Detects suspicious DNS queries indicative of DGA or C2 communication
+logsource:
+  category: dns
+detection:
+  selection:
+    event_type: DNS_QUERY
+    domain|contains: .xyz
+  condition: selection
+mitre:
+  tactic: TA0011
+  technique: T1568
+tags:
+  - command-and-control
+  - dns
+  - dga
+risk_score: 50
+false_positives:
+  - Unknown TLD usage
+  - CDN traffic
+tests:
+  - name: Suspicious DNS .xyz
+    event:
+      event_type: DNS_QUERY
+      domain: evil-download.xyz
+      source_ip: 10.0.0.50
+    expected: MATCH
+  - name: Normal DNS query
+    event:
+      event_type: DNS_QUERY
+      domain: google.com
+    expected: NO_MATCH

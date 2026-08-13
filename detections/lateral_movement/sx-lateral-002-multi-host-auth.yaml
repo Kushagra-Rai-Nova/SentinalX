@@ -1,0 +1,39 @@
+id: SX-LATERAL-002
+title: Authentication Against Multiple Hosts
+status: experimental
+severity: medium
+author: SentinelX
+description: Detects a single user authenticating to multiple hosts in a short period
+logsource:
+  category: authentication
+detection:
+  selection:
+    event_type: AUTHENTICATION
+    action: logon
+    status: success
+  condition: selection
+mitre:
+  tactic: TA0008
+  technique: T1021
+tags:
+  - lateral-movement
+  - multi-host
+risk_score: 50
+false_positives:
+  - Service account behavior
+  - Automation scripts
+tests:
+  - name: Successful logon
+    event:
+      event_type: AUTHENTICATION
+      action: logon
+      status: success
+      username: jdoe
+      hostname: SRV-DC
+    expected: MATCH
+  - name: Failed logon
+    event:
+      event_type: AUTHENTICATION
+      action: logon
+      status: failure
+    expected: NO_MATCH

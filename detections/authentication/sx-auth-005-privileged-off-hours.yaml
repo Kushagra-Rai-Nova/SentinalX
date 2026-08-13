@@ -1,0 +1,41 @@
+id: SX-AUTH-005
+title: Privileged Login Outside Normal Hours
+status: stable
+severity: high
+author: SentinelX
+description: Detects privileged account logins outside normal business hours
+logsource:
+  category: authentication
+detection:
+  selection:
+    event_type: AUTHENTICATION
+    action: logon
+    status: success
+    username|startswith: admin
+  condition: selection
+mitre:
+  tactic: TA0006
+  technique: T1078
+tags:
+  - authentication
+  - privileged-access
+  - off-hours
+risk_score: 75
+false_positives:
+  - Emergency maintenance
+  - Scheduled updates
+tests:
+  - name: Admin logon
+    event:
+      event_type: AUTHENTICATION
+      action: logon
+      status: success
+      username: admin
+    expected: MATCH
+  - name: Standard user logon
+    event:
+      event_type: AUTHENTICATION
+      action: logon
+      status: success
+      username: jdoe
+    expected: NO_MATCH

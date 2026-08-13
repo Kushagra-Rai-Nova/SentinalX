@@ -1,0 +1,42 @@
+id: SX-LATERAL-003
+title: Unexpected Administrative Remote Access
+status: stable
+severity: high
+author: SentinelX
+description: Detects non-standard users performing remote administration
+logsource:
+  category: authentication
+detection:
+  selection:
+    event_type: AUTHENTICATION
+    action: logon
+    status: success
+    username|startswith: svc_
+  condition: selection
+mitre:
+  tactic: TA0008
+  technique: T1078
+tags:
+  - lateral-movement
+  - remote-access
+  - service-account
+risk_score: 70
+false_positives:
+  - Authorized service accounts
+  - Application accounts
+tests:
+  - name: Service account logon
+    event:
+      event_type: AUTHENTICATION
+      action: logon
+      status: success
+      username: svc_backup
+      hostname: SRV-DC
+    expected: MATCH
+  - name: Regular user logon
+    event:
+      event_type: AUTHENTICATION
+      action: logon
+      status: success
+      username: jdoe
+    expected: NO_MATCH

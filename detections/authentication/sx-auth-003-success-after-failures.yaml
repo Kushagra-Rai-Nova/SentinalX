@@ -1,0 +1,40 @@
+id: SX-AUTH-003
+title: Successful Login After Repeated Failures
+status: stable
+severity: high
+author: SentinelX
+description: Detects a successful login after multiple prior failures, indicating possible password guessing
+logsource:
+  category: authentication
+detection:
+  selection:
+    event_type: AUTHENTICATION
+    action: logon
+    status: success
+  condition: selection
+mitre:
+  tactic: TA0006
+  technique: T1110
+tags:
+  - brute-force
+  - authentication
+  - account-takeover
+risk_score: 75
+false_positives:
+  - User resetting password
+  - Account lockout recovery
+tests:
+  - name: Successful logon after failures
+    event:
+      event_type: AUTHENTICATION
+      action: logon
+      status: success
+      username: jdoe
+      hostname: SRV-MAIN
+    expected: MATCH
+  - name: Failed logon
+    event:
+      event_type: AUTHENTICATION
+      action: logon
+      status: failure
+    expected: NO_MATCH

